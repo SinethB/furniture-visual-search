@@ -1,0 +1,5 @@
+extends: base.yaml
+id: E1
+name: e1_dinov2_zeroshot
+description: Zero-shot DINOv2 ViT-B/14
+embedder: {backbone: dinov2_vitb14, pretrained: true}

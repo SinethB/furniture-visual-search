@@ -1,0 +1,6 @@
+extends: base.yaml
+id: E2
+name: syn_e2_triplet
+description: Toy CNN, triplet loss
+train: {loss: {name: triplet, margin: 0.2, mining: batch_all}}
+embedder: {checkpoint: auto}

@@ -1,0 +1,5 @@
+extends: base.yaml
+id: E0
+name: syn_e0_untrained
+description: Untrained toy CNN (zero-shot stand-in)
+embedder: {backbone: toy_cnn, pretrained: false, image_size: 96}

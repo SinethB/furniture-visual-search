@@ -1,0 +1,6 @@
+extends: base.yaml
+id: E4
+name: syn_e4_triplet_hard
+description: Toy CNN, triplet + hard negative mining
+train: {loss: {name: triplet, margin: 0.2, mining: mixed, hard_weight: 0.25, hard_warmup_epochs: 3}}
+embedder: {checkpoint: auto}

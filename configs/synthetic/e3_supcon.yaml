@@ -1,0 +1,6 @@
+extends: base.yaml
+id: E3
+name: syn_e3_supcon
+description: Toy CNN, supervised contrastive loss
+train: {loss: {name: supcon, temperature: 0.1}}
+embedder: {checkpoint: auto}

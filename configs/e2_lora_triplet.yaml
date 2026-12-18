@@ -1,0 +1,7 @@
+extends: base.yaml
+id: E2
+name: e2_lora_triplet
+description: Fine-tuned (LoRA), triplet loss
+train:
+  loss: {name: triplet, margin: 0.2, mining: batch_all}
+embedder: {checkpoint: auto}

@@ -1,0 +1,27 @@
+# Offline demo: procedurally drawn catalogue, CPU-friendly models. No downloads.
+extends: ../base.yaml
+data:
+  source: synthetic
+  root: data/synthetic
+  synthetic: {n_products: 360, views_per_product: 4, image_size: 224}
+  queries:
+    per_product: 3
+    lifestyle_csv: null
+model:
+  backbone: toy_cnn
+  pretrained: false
+  embed_dim: 128
+  finetune: full
+  image_size: 96
+train:
+  p: 16
+  k: 4
+  epochs: 8
+  patience: 3
+  lr: 3.0e-3
+  precision: null
+  num_workers: 2
+  eval_batch_size: 64
+  steps_per_epoch: 40
+eval:
+  latency_queries: 20

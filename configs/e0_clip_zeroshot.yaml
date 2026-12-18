@@ -1,0 +1,5 @@
+extends: base.yaml
+id: E0
+name: e0_clip_zeroshot
+description: Zero-shot CLIP ViT-B/16
+embedder: {backbone: clip_vitb16, pretrained: true}

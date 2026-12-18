@@ -1,0 +1,8 @@
+extends: base.yaml
+id: E3
+name: e3_lora_supcon
+description: Fine-tuned (LoRA), supervised contrastive loss
+train:
+  lr: 1.0e-4
+  loss: {name: supcon, temperature: 0.07}
+embedder: {checkpoint: auto}

@@ -1,0 +1,16 @@
+# Wiring test for the LoRA path on a tiny randomly initialised DINOv2 (no download).
+extends: base.yaml
+id: LoRA-tiny
+name: syn_lora_tiny_dinov2
+description: Tiny random DINOv2 + LoRA (wiring test only)
+model:
+  backbone: dinov2_vitb14
+  pretrained: false
+  finetune: lora
+  lora_r: 4
+  lora_alpha: 8
+  image_size: 56
+  tiny_config: {hidden_size: 64, num_hidden_layers: 2, num_attention_heads: 2, intermediate_size: 128,
+                patch_size: 14, image_size: 56}
+train: {epochs: 1, steps_per_epoch: 3, lr: 1.0e-3}
+embedder: {checkpoint: auto}

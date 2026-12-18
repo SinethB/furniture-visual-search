@@ -1,0 +1,7 @@
+extends: base.yaml
+id: E4
+name: e4_lora_triplet_hard
+description: Fine-tuned (LoRA), triplet + hard negative mining
+train:
+  loss: {name: triplet, margin: 0.2, mining: mixed, hard_weight: 0.25, hard_warmup_epochs: 2}  # semi-hard, then + batch-hard
+embedder: {checkpoint: auto}

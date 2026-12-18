@@ -1,0 +1,7 @@
+# Ablation from section 5.4: full fine-tune of the last blocks instead of LoRA.
+extends: e4_lora_triplet_hard.yaml
+id: E4b
+name: e4b_last_blocks
+description: Fine-tuned (last 2 blocks), triplet + hard negative mining
+model: {finetune: last_blocks, last_blocks: 2}
+train: {lr: 2.0e-5}

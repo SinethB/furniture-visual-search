@@ -1,0 +1,12 @@
+[project]
+name = "furniture-visual-search"
+version = "0.1.0"
+description = "Image-based furniture retrieval: fine-tuned embeddings, FAISS index, attribute re-ranking, FastAPI + Gradio."
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 120

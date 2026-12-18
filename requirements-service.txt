@@ -1,0 +1,13 @@
+# Slim set for the serving image (CPU inference)
+numpy>=1.26
+pandas>=2.1
+pillow>=10.0
+pyyaml>=6.0
+faiss-cpu>=1.8
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+transformers>=4.40
+peft>=0.10
+gradio>=4.30
+requests>=2.31

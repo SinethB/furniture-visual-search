@@ -1,0 +1,8 @@
+# Best model plus attribute re-ranking; weights tuned on the validation split.
+# Point embedder.checkpoint at the winner of E2-E4.
+extends: base.yaml
+id: E5
+name: e5_rerank
+description: Best model + attribute re-ranking
+embedder: {checkpoint: artifacts/e4_lora_triplet_hard/model.pt}
+rerank: {tune: true}

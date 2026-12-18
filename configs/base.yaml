@@ -1,0 +1,54 @@
+# Shared defaults for the ABO experiments. Experiment configs `extends:` this file.
+seed: 0
+
+data:
+  source: abo
+  root: data/abo
+  download: false
+  abo:
+    max_products: 10000
+    min_products_per_category: 50
+    min_images_per_product: 2
+    max_images_per_product: 8
+  splits: {train: 0.7, val: 0.1, test: 0.2}
+  queries:
+    splits: [val, test]
+    per_product: 1
+    lifestyle_csv: data/abo/lifestyle_queries.csv   # optional real photos: product_id,image_path
+    augment: {}                                       # see src/data/augment.py:AugmentConfig
+
+model:
+  backbone: dinov2_vitb14
+  pretrained: true
+  embed_dim: 256
+  finetune: lora
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.1
+  image_size: 224
+
+train:
+  p: 32
+  k: 4
+  epochs: 20
+  patience: 3
+  lr: 1.0e-4
+  weight_decay: 0.05
+  warmup_frac: 0.05
+  precision: bf16          # bf16 | fp16 | null (fp32)
+  p_query_aug: 0.5         # share of training images given query-style augmentation
+  num_workers: 4
+  eval_batch_size: 128
+  val_gallery_splits: [val]
+  loss: {name: triplet, margin: 0.2, mining: mixed, hard_weight: 0.25, hard_warmup_epochs: 2}
+
+index:
+  kind: flat               # flat | hnsw
+
+eval:
+  top_n: 50
+  latency_queries: 50
+
+rerank:
+  tune: false
+  weights: {visual: 1.0, color: 0.0, material: 0.0, category: 0.0}

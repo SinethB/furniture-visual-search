@@ -1,0 +1,7 @@
+extends: base.yaml
+id: E5
+name: syn_e5_rerank
+description: E4 + attribute re-ranking (tuned on val)
+embedder: {checkpoint: artifacts/syn_e4_triplet_hard/model.pt}
+rerank: {tune: true}
+index: {out_dir: artifacts/syn_index}

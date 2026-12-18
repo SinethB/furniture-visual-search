@@ -1,0 +1,23 @@
+# Core (needed by the service and the evaluation code)
+numpy>=1.26
+pandas>=2.1
+pillow>=10.0
+pyyaml>=6.0
+faiss-cpu>=1.8
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+
+# Models and training
+torch>=2.2
+torchvision>=0.17
+transformers>=4.40
+peft>=0.10
+
+# UI
+gradio>=4.30
+requests>=2.31
+
+# Dev
+pytest>=8.0
+httpx>=0.27
